@@ -357,6 +357,114 @@ body {
   box-shadow: 0 12px 26px rgba(143, 29, 44, 0.6);
 }
 
+.unlock-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.unlock-label {
+  font-size: 0.95rem;
+  color: var(--gold-bright);
+}
+
+.unlock-input {
+  width: 220px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(7, 25, 21, 0.85);
+  color: var(--text-main);
+  font-size: 1.3rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-family: inherit;
+}
+
+.unlock-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(229, 193, 123, 0.25);
+}
+
+.unlock-error {
+  min-height: 1.2em;
+  font-size: 0.88rem;
+  color: #ff8a8a;
+}
+
+/* Минималистичная белая страница после Нового года */
+body.revealed {
+  background: #ffffff;
+  color: #111111;
+  padding: 24px 20px;
+}
+
+body.revealed #snow-canvas,
+body.revealed #fireworks-canvas,
+body.revealed .garland,
+body.revealed .ornament-top,
+body.revealed .ornament-bottom,
+body.revealed .hero-illustration,
+body.revealed .eyebrow,
+body.revealed .personal-note,
+body.revealed .title,
+body.revealed .subtitle {
+  display: none;
+}
+
+body.revealed .card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 24px 16px;
+}
+
+body.revealed .card::before {
+  display: none;
+}
+
+body.revealed .unlock-label {
+  color: #111111;
+  font-weight: 500;
+}
+
+body.revealed .unlock-input {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #d4d4d4;
+}
+
+body.revealed .unlock-input:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+}
+
+body.revealed .unlock-error {
+  color: #c62828;
+}
+
+body.revealed .gift-button {
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
+}
+
+body.revealed .gift-button:hover {
+  background: #333333;
+  box-shadow: none;
+}
+
+body.revealed .qr-frame {
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
 @media (max-width: 520px) {
   .card {
     padding: 34px 18px 30px;

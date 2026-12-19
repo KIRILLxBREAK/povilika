@@ -1,34 +1,33 @@
 // ============================================================
-// НАСТРОЙКИ ПОДАРКА — отредактируй значения ниже под себя
+// НАСТРОЙКИ ПОДАРКА
 // ============================================================
 const CONFIG = {
-  // Дата и время открытия подарка (по умолчанию 1 января 2027, 00:00 по Москве)
+  // Дата и время открытия подарка (1 января 2027, 00:00 по Москве)
   targetDate: "2027-01-01T00:00:00+03:00",
 
-  // Что зашифровать в QR-коде (ссылка на сертификат, видео или любой текст)
-  giftUrl: "https://example.com/your-new-year-gift",
+};
 
-  // Если хочешь показать свою готовую картинку QR-кода (например, "qr.png"),
-  // укажи путь к ней здесь — тогда автогенерация не будет использоваться.
-  qrImageUrl: "",
-
-  // Показывать ли кнопку «Открыть подарок» под QR-кодом (удобно, если giftUrl — ссылка)
-  showButton: true,
-
-  // Текст поздравления после Нового года
-  giftMessage:
-    "Пусть 2027 год принесёт тепло, радость и исполнение самых заветных желаний. Отсканируй QR-код, чтобы забрать свой подарок:",
+// Зашифрованная ссылка на подарок (AES-256-GCM, ключ из PBKDF2-SHA256).
+// Сама ссылка в репозитории не хранится, открыть её можно только зная пароль.
+const ENCRYPTED_GIFT = {
+  salt: "swDIxm5zv8BVFZ0EGNrwbw==",
+  iv: "FzL731Wjfqt0A19c",
+  data: "pWU3ERvCa4XitbmyOa+K8jMX8urXBHd+aBs+54oT0FGZZRQSbZHsPK3G/JrG6tnswgcyrnZJY+6gSPP77djfaypCfzWbObDc+Y0eyxvDasvBP1g5wNEpSmtMudc7fOERDFz/Sc7l",
+  iterations: 600000,
 };
 
 // ============================================================
-// ЛОГИКА ТАЙМЕРА И ОТКРЫТИЯ ПОДАРКА
+// ЭЛЕМЕНТЫ СТРАНИЦЫ
 // ============================================================
 const targetTimestamp = new Date(CONFIG.targetDate).getTime();
-const countdownSection = document.getElementById("countdown-section");
-const giftSection = document.getElementById("gift-section");
-const giftMessageEl = document.getElementById("gift-message");
+const countdownTimer = document.getElementById("countdown-timer");
+const lockedGift = document.getElementById("locked-gift");
+const qrFrameEl = document.querySelector(".qr-frame");
 const qrContainer = document.getElementById("qr-container");
 const giftLinkEl = document.getElementById("gift-link");
+const unlockForm = document.getElementById("unlock-form");
+const unlockInput = document.getElementById("unlock-code");
+const unlockError = document.getElementById("unlock-error");
 
 const daysEl = document.getElementById("days");
 const hoursEl = document.getElementById("hours");
@@ -55,47 +54,92 @@ function pad(num) {
   return String(num).padStart(2, "0");
 }
 
-function renderQrCode() {
+// ============================================================
+// РАСШИФРОВКА ПОДАРКА ПО ПАРОЛЮ
+// ============================================================
+function base64ToBytes(b64) {
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+async function decryptGiftUrl(password) {
+  const encoder = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  const aesKey = await crypto.subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt: base64ToBytes(ENCRYPTED_GIFT.salt),
+      iterations: ENCRYPTED_GIFT.iterations,
+      hash: "SHA-256",
+    },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: base64ToBytes(ENCRYPTED_GIFT.iv) },
+    aesKey,
+    base64ToBytes(ENCRYPTED_GIFT.data)
+  );
+  return new TextDecoder().decode(plain);
+}
+
+function showGift(url) {
   qrContainer.innerHTML = "";
+  new QRCode(qrContainer, {
+    text: url,
+    width: 220,
+    height: 220,
+    colorDark: "#0b241d",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H,
+  });
 
-  if (CONFIG.qrImageUrl) {
-    const img = document.createElement("img");
-    img.src = CONFIG.qrImageUrl;
-    img.alt = "QR-код с подарком";
-    qrContainer.appendChild(img);
-  } else if (typeof QRCode !== "undefined") {
-    new QRCode(qrContainer, {
-      text: CONFIG.giftUrl,
-      width: 220,
-      height: 220,
-      colorDark: "#0b241d",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H,
-    });
-  } else {
-    qrContainer.textContent = CONFIG.giftUrl;
-  }
+  unlockForm.classList.add("hidden");
+  qrFrameEl.classList.remove("hidden");
 
-  if (CONFIG.showButton && /^https?:\/\//i.test(CONFIG.giftUrl)) {
-    giftLinkEl.href = CONFIG.giftUrl;
-    giftLinkEl.classList.remove("hidden");
-  }
+  giftLinkEl.href = url;
+  giftLinkEl.textContent = "Открыть подарок";
+  giftLinkEl.classList.remove("hidden");
+}
+
+if (unlockForm) {
+  unlockForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = unlockInput.value.trim();
+    if (!password) return;
+
+    unlockError.textContent = "";
+    const submitBtn = unlockForm.querySelector("button[type='submit']");
+    submitBtn.disabled = true;
+
+    try {
+      const url = await decryptGiftUrl(password);
+      showGift(url);
+    } catch (err) {
+      unlockError.textContent = "Код не подошёл, попробуй ещё раз";
+      unlockInput.select();
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
 }
 
 function revealGift() {
   if (isRevealed) return;
   isRevealed = true;
 
-  giftMessageEl.textContent = CONFIG.giftMessage;
-  renderQrCode();
-
-  countdownSection.classList.add("hidden");
-  countdownSection.setAttribute("aria-hidden", "true");
-
-  giftSection.classList.remove("hidden");
-  giftSection.setAttribute("aria-hidden", "false");
-
-  startFireworks();
+  document.body.classList.add("revealed");
+  countdownTimer.classList.add("hidden");
+  lockedGift.classList.add("hidden");
+  unlockForm.classList.remove("hidden");
+  unlockInput.focus();
 }
 
 function updateCountdown() {

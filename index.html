@@ -52,7 +52,7 @@
           Как только часы пробьют полночь, здесь откроется твой подарок
         </p>
 
-        <div class="countdown" role="timer" aria-live="polite">
+        <div id="countdown-timer" class="countdown" role="timer" aria-live="polite">
           <div class="time-box">
             <span class="time-value" id="days">00</span>
             <span class="time-label" id="days-label">дней</span>
@@ -74,21 +74,27 @@
           </div>
         </div>
 
-        <div class="locked-gift">
+        <div id="locked-gift" class="locked-gift">
           <span class="gift-icon" aria-hidden="true">🎁</span>
           <span>Подарок откроется 1 января в 00:00</span>
         </div>
-      </section>
 
-      <!-- Экран подарка после Нового года -->
-      <section id="gift-section" class="section hidden" aria-hidden="true">
-        <p class="eyebrow">С праздником!</p>
-        <h1 class="title">С Новым 2027 годом!</h1>
-        <p class="subtitle" id="gift-message">
-          Пусть этот год принесёт тепло, радость и исполнение самых заветных желаний. Отсканируй QR-код, чтобы забрать свой подарок:
-        </p>
+        <form id="unlock-form" class="unlock-form hidden" autocomplete="off">
+          <label for="unlock-code" class="unlock-label">Введи код, чтобы открыть подарок</label>
+          <input
+            id="unlock-code"
+            class="unlock-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="16"
+            placeholder="••••••••"
+            required
+          />
+          <button type="submit" class="gift-button">Открыть</button>
+          <p id="unlock-error" class="unlock-error" role="alert"></p>
+        </form>
 
-        <div class="qr-frame">
+        <div class="qr-frame hidden">
           <div id="qr-container" class="qr-container" aria-label="QR-код с подарком"></div>
         </div>
 
