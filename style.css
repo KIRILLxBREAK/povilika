@@ -200,14 +200,6 @@ body {
   font-weight: 500;
 }
 
-.personal-note {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
-  color: var(--gold-bright);
-  margin-bottom: 14px;
-}
-
 .title {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(2.2rem, 5.5vw, 3.4rem);
