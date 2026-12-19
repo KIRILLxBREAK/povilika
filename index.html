@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>До Нового 2027 года</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Классическая новогодняя гирлянда -->
+  <div class="garland" aria-hidden="true">
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb green"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb warm"></span>
+    <span class="bulb green"></span>
+    <span class="bulb gold"></span>
+    <span class="bulb red"></span>
+    <span class="bulb warm"></span>
+    <span class="bulb green"></span>
+    <span class="bulb gold"></span>
+  </div>
+
+  <main class="container">
+    <article class="card">
+      <div class="ornament-top" aria-hidden="true">✦ ❄ ✦</div>
+
+      <figure class="hero-illustration">
+        <img
+          src="schnauzers-ny.jpg"
+          alt="Пара чёрных шнауцеров у новогодней ёлки с подарком"
+        />
+      </figure>
+
+      <!-- Экран обратного отсчёта -->
+      <section id="countdown-section" class="section">
+        <p class="eyebrow">Новогоднее чудо уже близко</p>
+        <h1 class="title">До Нового 2027 года</h1>
+        <p class="subtitle" id="countdown-subtitle">
+          Как только часы пробьют полночь, здесь откроется твой подарок
+        </p>
+
+        <div class="countdown" role="timer" aria-live="polite">
+          <div class="time-box">
+            <span class="time-value" id="days">00</span>
+            <span class="time-label" id="days-label">дней</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span class="time-value" id="hours">00</span>
+            <span class="time-label" id="hours-label">часов</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span class="time-value" id="minutes">00</span>
+            <span class="time-label" id="minutes-label">минут</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span class="time-value" id="seconds">00</span>
+            <span class="time-label" id="seconds-label">секунд</span>
+          </div>
+        </div>
+
+        <div class="locked-gift">
+          <span class="gift-icon" aria-hidden="true">🎁</span>
+          <span>Подарок откроется 1 января в 00:00</span>
+        </div>
+      </section>
+
+      <!-- Экран подарка после Нового года -->
+      <section id="gift-section" class="section hidden" aria-hidden="true">
+        <p class="eyebrow">С праздником!</p>
+        <h1 class="title">С Новым 2027 годом!</h1>
+        <p class="subtitle" id="gift-message">
+          Пусть этот год принесёт тепло, радость и исполнение самых заветных желаний. Отсканируй QR-код, чтобы забрать свой подарок:
+        </p>
+
+        <div class="qr-frame">
+          <div id="qr-container" class="qr-container" aria-label="QR-код с подарком"></div>
+        </div>
+
+        <a
+          id="gift-link"
+          class="gift-button hidden"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Открыть подарок
+        </a>
+      </section>
+
+      <div class="ornament-bottom" aria-hidden="true">❖</div>
+    </article>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
